@@ -1,0 +1,712 @@
+7f020000	drawable/common_signin_btn_icon_dark	res/drawable/common_signin_btn_icon_dark.xml
+7f020001	drawable/common_signin_btn_icon_disabled_dark	res/drawable-mdpi/common_signin_btn_icon_disabled_dark.9.png
+7f020002	drawable/common_signin_btn_icon_disabled_focus_dark	res/drawable-mdpi/common_signin_btn_icon_disabled_focus_dark.9.png
+7f020003	drawable/common_signin_btn_icon_disabled_focus_light	res/drawable-mdpi/common_signin_btn_icon_disabled_focus_light.9.png
+7f020004	drawable/common_signin_btn_icon_disabled_light	res/drawable-mdpi/common_signin_btn_icon_disabled_light.9.png
+7f020005	drawable/common_signin_btn_icon_focus_dark	res/drawable-mdpi/common_signin_btn_icon_focus_dark.9.png
+7f020006	drawable/common_signin_btn_icon_focus_light	res/drawable-mdpi/common_signin_btn_icon_focus_light.9.png
+7f020007	drawable/common_signin_btn_icon_light	res/drawable/common_signin_btn_icon_light.xml
+7f020008	drawable/common_signin_btn_icon_normal_dark	res/drawable-mdpi/common_signin_btn_icon_normal_dark.9.png
+7f020009	drawable/common_signin_btn_icon_normal_light	res/drawable-mdpi/common_signin_btn_icon_normal_light.9.png
+7f02000a	drawable/common_signin_btn_icon_pressed_dark	res/drawable-mdpi/common_signin_btn_icon_pressed_dark.9.png
+7f02000b	drawable/common_signin_btn_icon_pressed_light	res/drawable-mdpi/common_signin_btn_icon_pressed_light.9.png
+7f02000c	drawable/common_signin_btn_text_dark	res/drawable/common_signin_btn_text_dark.xml
+7f02000d	drawable/common_signin_btn_text_disabled_dark	res/drawable-mdpi/common_signin_btn_text_disabled_dark.9.png
+7f02000e	drawable/common_signin_btn_text_disabled_focus_dark	res/drawable-mdpi/common_signin_btn_text_disabled_focus_dark.9.png
+7f02000f	drawable/common_signin_btn_text_disabled_focus_light	res/drawable-mdpi/common_signin_btn_text_disabled_focus_light.9.png
+7f020010	drawable/common_signin_btn_text_disabled_light	res/drawable-mdpi/common_signin_btn_text_disabled_light.9.png
+7f020011	drawable/common_signin_btn_text_focus_dark	res/drawable-mdpi/common_signin_btn_text_focus_dark.9.png
+7f020012	drawable/common_signin_btn_text_focus_light	res/drawable-mdpi/common_signin_btn_text_focus_light.9.png
+7f020013	drawable/common_signin_btn_text_light	res/drawable/common_signin_btn_text_light.xml
+7f020014	drawable/common_signin_btn_text_normal_dark	res/drawable-mdpi/common_signin_btn_text_normal_dark.9.png
+7f020015	drawable/common_signin_btn_text_normal_light	res/drawable-mdpi/common_signin_btn_text_normal_light.9.png
+7f020016	drawable/common_signin_btn_text_pressed_dark	res/drawable-mdpi/common_signin_btn_text_pressed_dark.9.png
+7f020017	drawable/common_signin_btn_text_pressed_light	res/drawable-mdpi/common_signin_btn_text_pressed_light.9.png
+7f020018	drawable/food	res/drawable-hdpi/food.png
+7f020019	drawable/health	res/drawable-hdpi/health.png
+7f02001a	drawable/ic_plusone_medium_off_client	res/drawable-mdpi/ic_plusone_medium_off_client.png
+7f02001b	drawable/ic_plusone_small_off_client	res/drawable-mdpi/ic_plusone_small_off_client.png
+7f02001c	drawable/ic_plusone_standard_off_client	res/drawable-mdpi/ic_plusone_standard_off_client.png
+7f02001d	drawable/ic_plusone_tall_off_client	res/drawable-mdpi/ic_plusone_tall_off_client.png
+7f02001e	drawable/icon	res/drawable-small/icon.png
+7f02001f	drawable/light_off	res/drawable-hdpi/light_off.png
+7f020020	drawable/light_on	res/drawable-hdpi/light_on.png
+7f020021	drawable/soap	res/drawable-hdpi/soap.png
+7f030000	layout/dialog_email	res/layout/dialog_email.xml
+7f030001	layout/dialog_input	res/layout/dialog_input.xml
+7f030002	layout/dialog_password	res/layout/dialog_password.xml
+7f030003	layout/dialog_password_new	res/layout/dialog_password_new.xml
+7f040000	raw/a2mmn	res/raw/a2mmn.ogg
+7f040001	raw/a7777	res/raw/a7777.ogg
+7f040002	raw/a7a7e7e7e7e	res/raw/a7a7e7e7e7e.ogg
+7f040003	raw/ball	res/raw/ball.ogg
+7f040004	raw/ball2	res/raw/ball2.ogg
+7f040005	raw/buy	res/raw/buy.ogg
+7f040006	raw/camera	res/raw/camera.ogg
+7f040007	raw/click	res/raw/click.ogg
+7f040008	raw/cloud	res/raw/cloud.ogg
+7f040009	raw/cloud2	res/raw/cloud2.ogg
+7f04000a	raw/coin	res/raw/coin.ogg
+7f04000b	raw/eat_1	res/raw/eat_1.ogg
+7f04000c	raw/eat_2	res/raw/eat_2.ogg
+7f04000d	raw/eat_3	res/raw/eat_3.ogg
+7f04000e	raw/engine	res/raw/engine.ogg
+7f04000f	raw/explosion	res/raw/explosion.ogg
+7f040010	raw/fall	res/raw/fall.ogg
+7f040011	raw/game_over	res/raw/game_over.ogg
+7f040012	raw/hu2	res/raw/hu2.mp3
+7f040013	raw/hu2u1	res/raw/hu2u1.ogg
+7f040014	raw/hu2u2	res/raw/hu2u2.ogg
+7f040015	raw/match	res/raw/match.ogg
+7f040016	raw/miei	res/raw/miei.ogg
+7f040017	raw/music_fall	res/raw/music_fall.mp3
+7f040018	raw/music_food	res/raw/music_food.mp3
+7f040019	raw/music_guess	res/raw/music_guess.mp3
+7f04001a	raw/music_hills	res/raw/music_hills.mp3
+7f04001b	raw/music_hop	res/raw/music_hop.mp3
+7f04001c	raw/music_jolly	res/raw/music_jolly.mp3
+7f04001d	raw/music_jump	res/raw/music_jump.mp3
+7f04001e	raw/music_match	res/raw/music_match.mp3
+7f04001f	raw/music_morning	res/raw/music_morning.mp3
+7f040020	raw/music_popper	res/raw/music_popper.mp3
+7f040021	raw/music_soft	res/raw/music_soft.mp3
+7f040022	raw/naa22	res/raw/naa22.mp3
+7f040023	raw/naaa32	res/raw/naaa32.ogg
+7f040024	raw/no	res/raw/no.ogg
+7f040025	raw/pitch1	res/raw/pitch1.mp3
+7f040026	raw/pitch2	res/raw/pitch2.mp3
+7f040027	raw/pitch3	res/raw/pitch3.mp3
+7f040028	raw/pitch4	res/raw/pitch4.mp3
+7f040029	raw/point	res/raw/point.ogg
+7f04002a	raw/potion	res/raw/potion.ogg
+7f04002b	raw/ready	res/raw/ready.mp3
+7f04002c	raw/ready_go	res/raw/ready_go.mp3
+7f04002d	raw/rocket_short	res/raw/rocket_short.ogg
+7f04002e	raw/shuffle	res/raw/shuffle.ogg
+7f04002f	raw/success	res/raw/success.ogg
+7f040030	raw/warning	res/raw/warning.mp3
+7f040031	raw/water_splash	res/raw/water_splash.ogg
+7f040032	raw/water_splash2	res/raw/water_splash2.ogg
+7f040033	raw/words	res/raw/words.txt
+7f050000	color/common_signin_btn_dark_text_default	17170443
+7f050001	color/common_signin_btn_dark_text_pressed	17170443
+7f050002	color/common_signin_btn_dark_text_disabled	4289374890
+7f050003	color/common_signin_btn_dark_text_focused	17170443
+7f050004	color/common_signin_btn_light_text_default	4285756275
+7f050005	color/common_signin_btn_light_text_pressed	17170443
+7f050006	color/common_signin_btn_light_text_disabled	4289374890
+7f050007	color/common_signin_btn_light_text_focused	4285756275
+7f050008	color/common_signin_btn_default_background	4292692793
+7f050009	color/common_action_bar_splitter	4292006610
+7f05000a	color/common_signin_btn_text_dark	res/color/common_signin_btn_text_dark.xml
+7f05000b	color/common_signin_btn_text_light	res/color/common_signin_btn_text_light.xml
+7f060005	id/emailDialog_email	0
+7f060006	id/emailDialog_confirm	0
+7f060007	id/emailDialog_cancel	0
+7f060008	id/inputDialog_input	0
+7f060009	id/inputDialog_confirm	0
+7f06000a	id/inputDialog_cancel	0
+7f06000b	id/passwordDialog_password	0
+7f06000c	id/passwordDialog_confirm	0
+7f06000d	id/passwordDialog_cancel	0
+7f06000e	id/passwordDialog_resend	0
+7f070000	string/common_google_play_services_install_title	Get Google Play services
+7f070001	string/common_google_play_services_install_text_phone	This app won't run without Google Play services, which are missing from your phone.
+7f070002	string/common_google_play_services_install_text_tablet	This app won't run without Google Play services, which are missing from your tablet.
+7f070003	string/common_google_play_services_install_button	Get Google Play services
+7f070004	string/common_google_play_services_enable_title	Enable Google Play services
+7f070005	string/common_google_play_services_enable_text	This app won't work unless you enable Google Play services.
+7f070006	string/common_google_play_services_enable_button	Enable Google Play services
+7f070007	string/common_google_play_services_update_title	Update Google Play services
+7f070008	string/common_google_play_services_update_text	This app won't run unless you update Google Play services.
+7f070009	string/common_google_play_services_network_error_title	Network Error
+7f07000a	string/common_google_play_services_network_error_text	A data connection is required to connect to Google Play services.
+7f07000b	string/common_google_play_services_invalid_account_title	Invalid Account
+7f07000c	string/common_google_play_services_invalid_account_text	The specified account does not exist on this device. Please choose a different account.
+7f07000d	string/common_google_play_services_unknown_issue	Unknown issue with Google Play services.
+7f07000e	string/common_google_play_services_unsupported_title	Google Play services
+7f07000f	string/common_google_play_services_unsupported_text	Google Play services, which some of your applications rely on, is not supported by your device. Please contact the manufacturer for assistance.
+7f070010	string/common_google_play_services_unsupported_date_text	The date on the device appears to be incorrect. Please check the date on the device.
+7f070011	string/common_google_play_services_update_button	Update
+7f070012	string/common_signin_button_text	Sign in
+7f070013	string/common_signin_button_text_long	Sign in with Google
+7f070014	string/auth_client_using_bad_version_title	An application attempted to use a bad version of Google Play Services.
+7f070015	string/auth_client_needs_enabling_title	An application requires Google Play Services to be enabled.
+7f070016	string/auth_client_needs_installation_title	An application requires installation of Google Play Services.
+7f070017	string/auth_client_needs_update_title	An application requires an update for Google Play Services.
+7f070018	string/auth_client_play_services_err_notification_msg	Google Play services error
+7f070019	string/auth_client_requested_by_msg	Requested by %1$s
+7f07001a	string/location_client_powered_by_google	Powered by Google
+7f07001b	string/app_name	Pou
+7f07001c	string/welcome	Welcome to Pou ^_^
+7f07001d	string/welcome_tip	Pou is your pet alien who LOVES to eat and play!\n\nDrag food to Pou's mouth in order to feed it!\n\nTry it now!
+7f07001e	string/tutorial_1	Pou is dirty! Go to the bathroom and clean it with soap and water!
+7f07001f	string/tutorial_2	Wash the soap off Pou then check out the games in the game room!
+7f070020	string/kitchen	Kitchen
+7f070021	string/kitchen_tip	Feed Pou by dragging Food towards its mouth!\n\nVisit the Shop to buy more Food that will be stored in the Fridge!
+7f070022	string/fridge	Fridge
+7f070023	string/fridge_empty	Fridge is empty!
+7f070024	string/bathroom	Bathroom
+7f070025	string/bathroom_tip	When Pou is dirty, clean it with soap and water!\n\nYou can customize them from the Shop!
+7f070026	string/shower	Shower
+7f070027	string/soap	Soap
+7f070028	string/lab	Lab
+7f070029	string/lab_tip	If Pou is sick, use a Health Potion!\n\nExperiment with other cool Potions from the Shop!
+7f07002a	string/shelf	Shelf
+7f07002b	string/shelf_empty	Shelf is empty!
+7f07002c	string/gameroom	Game Room
+7f07002d	string/gameroom_tip	When Pou is sad, play with it by throwing the Ball, or by playing some Games!\n\nYou should play Games to collect Coins!
+7f07002e	string/ball	Ball
+7f07002f	string/bedroom	Bedroom
+7f070030	string/bedroom_tip	When Pou is sleepy, tap on the Lamp to turn it off!\n\nCheck the Closet to change Pou's clothes! You can buy more in the Shop!
+7f070031	string/closet	Closet
+7f070032	string/lamp	Lamp
+7f070033	string/hall	Hall
+7f070034	string/hall_tip	Speak to the Micro, and Pou will talk back!\n\nTap on the door to go outside!
+7f070035	string/microphone	Micro
+7f070036	string/go_outside	Go Outside
+7f070037	string/outside	Outside
+7f070038	string/inside	Inside
+7f070039	string/phone	Phone
+7f07003a	string/go_home	Go Home
+7f07003b	string/house	House
+7f07003c	string/house_tip	This is Pou's house!\n\nTap on the Shop to customize it!
+7f07003d	string/enter_house	Enter
+7f07003e	string/doors	Doors
+7f07003f	string/windows	Windows
+7f070040	string/garden	Garden
+7f070041	string/garden_tip	Drag the Cloud to water the flowers when withered, or Pou when dirty.\n\nYou can buy new flowers from the Shop!
+7f070042	string/cloud	Cloud
+7f070043	string/playground	Playground
+7f070044	string/playground_tip	This is where Pou likes to play outside!\n\nUse the arrows to select an activity!
+7f070045	string/garage	Garage
+7f070046	string/garage_tip	Pou has a car!\n\nYou can customize it in the Shop!
+7f070047	string/drive	Drive
+7f070048	string/status	Status
+7f070049	string/status_fullness	Food
+7f07004a	string/status_health	Health
+7f07004b	string/status_fun	Fun
+7f07004c	string/status_energy	Energy
+7f07004d	string/shop	Shop
+7f07004e	string/patterns	Patterns
+7f07004f	string/soaps	Soaps
+7f070050	string/lamps	Lamps
+7f070051	string/body_shop	Body Shop
+7f070052	string/body_colors	Body Colors
+7f070053	string/eye_colors	Eye Colors
+7f070054	string/eyelashes	Eyelashes
+7f070055	string/eyeliners	Eyeliners
+7f070056	string/eyeshadows	Eyeshadows
+7f070057	string/mustaches	Mustaches
+7f070058	string/beards	Beards
+7f070059	string/lipsticks	Lipsticks
+7f07005a	string/thin	Thin
+7f07005b	string/thick	Thick
+7f07005c	string/wigs	Wigs
+7f07005d	string/shapes	Shapes
+7f07005e	string/clouds	Clouds
+7f07005f	string/phones	Phones
+7f070060	string/goals	Goals
+7f070061	string/pools	Pools
+7f070062	string/floaters	Floaters
+7f070063	string/showers	Showers
+7f070064	string/remove	Remove
+7f070065	string/owned	Owned
+7f070066	string/special	Special
+7f070067	string/special_short	Spcl
+7f070068	string/select_shape	Select Shape
+7f070069	string/select_design	Select Design
+7f07006a	string/select_model	Select Model
+7f07006b	string/select_kind	Select Kind
+7f07006c	string/wallpapers	Wallpapers
+7f07006d	string/wallpapers_tip	You can customize each Room's Wallpaper!\n\nCheck out the Shop to see what you can customize in each Room!
+7f07006e	string/food	Food
+7f07006f	string/food_tip	Pou doesn't like when you feed it the same food over and over again.\n\nAlso be careful not to overfeed Pou. It can become fat!
+7f070070	string/breakfast	Breakfast
+7f070071	string/bacon	Bacon
+7f070072	string/egg	Egg
+7f070073	string/sausages	Sausages
+7f070074	string/strawberry_jam	Strawberry Jam
+7f070075	string/peach_jam	Peach Jam
+7f070076	string/peanut_butter	Peanut Butter
+7f070077	string/chocolate_spread	Chocolate Spread
+7f070078	string/cheese_croissant	Cheese Croissant
+7f070079	string/chocolate_croissant	Chocolate Croissant
+7f07007a	string/waffles	Waffles
+7f07007b	string/pancakes	Pancakes
+7f07007c	string/sugar_cereal	Sugar Cereal
+7f07007d	string/chocolate_cereal	Chocolate Cereal
+7f07007e	string/fruit_cereal	Fruit Cereal
+7f07007f	string/candy	Candy
+7f070080	string/jelly_beans	Jelly Beans
+7f070081	string/gummy_bears	Gummy Bears
+7f070082	string/candy_stick	Candy Stick
+7f070083	string/chocolate_balls	Chocolate Balls
+7f070084	string/chocolate_bar	Chocolate Bar
+7f070085	string/marshmallow	Marshmallow
+7f070086	string/candy_cane	Candy Cane
+7f070087	string/lollipop	Lollipop
+7f070088	string/junk_food	Junk Food
+7f070089	string/potato_chips	Potato Chips
+7f07008a	string/tortilla_chips	Tortilla Chips
+7f07008b	string/fries	Fries
+7f07008c	string/burger	Burger
+7f07008d	string/pizza	Pizza
+7f07008e	string/hotdog	Hotdog
+7f07008f	string/chicken_leg	Chicken Leg
+7f070090	string/noodles	Noodles
+7f070091	string/onion_rings	Onion Rings
+7f070092	string/fruits	Fruits
+7f070093	string/strawberry	Strawberry
+7f070094	string/raspberry	Raspberry
+7f070095	string/cherries	Cherries
+7f070096	string/apricot	Apricot
+7f070097	string/kiwi	Kiwi
+7f070098	string/orange_fruit	Orange
+7f070099	string/apple	Apple
+7f07009a	string/pear	Pear
+7f07009b	string/mango	Mango
+7f07009c	string/banana	Banana
+7f07009d	string/pineapple	Pineapple
+7f07009e	string/watermelon	Watermelon
+7f07009f	string/fig	Fig
+7f0700a0	string/vegetables	Vegetables
+7f0700a1	string/cabbage	Cabbage
+7f0700a2	string/tomato	Tomato
+7f0700a3	string/cucumber	Cucumber
+7f0700a4	string/broccoli	Broccoli
+7f0700a5	string/corn	Corn
+7f0700a6	string/carrot	Carrot
+7f0700a7	string/artichoke	Artichoke
+7f0700a8	string/chili_pepper	Chili Pepper
+7f0700a9	string/sushi	Sushi
+7f0700aa	string/avocado_maki	Avocado Maki
+7f0700ab	string/salmon_maki	Salmon Maki
+7f0700ac	string/tuna_maki	Tuna Maki
+7f0700ad	string/octopus_sushi	Octopus Sushi
+7f0700ae	string/shrimp_sushi	Shrimp Sushi
+7f0700af	string/salmon_sushi	Salmon Sushi
+7f0700b0	string/tuna_sushi	Tuna Sushi
+7f0700b1	string/california_temaki	California Temaki
+7f0700b2	string/salmon_temaki	Salmon Temaki
+7f0700b3	string/eel_temaki	Eel Temaki
+7f0700b4	string/sea_food	Sea Food
+7f0700b5	string/sardine	Sardine
+7f0700b6	string/shrimp	Shrimp
+7f0700b7	string/mussel	Mussel
+7f0700b8	string/scallop	Scallop
+7f0700b9	string/squid	Squid
+7f0700ba	string/octopus	Octopus
+7f0700bb	string/lobster	Lobster
+7f0700bc	string/desserts	Desserts
+7f0700bd	string/cookie	Cookie
+7f0700be	string/chocolate_icecream	Chocolate Icecream
+7f0700bf	string/vanilla_icecream	Vanilla Icecream
+7f0700c0	string/strawberry_icecream	Strawberry Icecream
+7f0700c1	string/chocolate_donut	Chocolate Donut
+7f0700c2	string/strawberry_donut	Strawberry Donut
+7f0700c3	string/banana_donut	Banana Donut
+7f0700c4	string/chocolate_cupcake	Chocolate Cupcake
+7f0700c5	string/strawberry_cupcake	Strawberry Cupcake
+7f0700c6	string/lemon_cupcake	Lemon Cupcake
+7f0700c7	string/chocolate_cake	Chocolate Cake
+7f0700c8	string/strawberry_cake	Strawberry Cake
+7f0700c9	string/cheese_cake	Cheese Cake
+7f0700ca	string/gingerbread	Gingerbread
+7f0700cb	string/drinks	Drinks
+7f0700cc	string/water	Water
+7f0700cd	string/milk	Milk
+7f0700ce	string/milkshake	Milkshake
+7f0700cf	string/apple_juice	Apple Juice
+7f0700d0	string/orange_juice	Orange Juice
+7f0700d1	string/strawberry_juice	Strawberry Juice
+7f0700d2	string/raspberry_juice	Raspberry Juice
+7f0700d3	string/blackberry_juice	Blackberry Juice
+7f0700d4	string/lemonade	Lemonade
+7f0700d5	string/iced_tea	Iced Tea
+7f0700d6	string/soda	Soda
+7f0700d7	string/coke	Coke
+7f0700d8	string/fat	Fat
+7f0700d9	string/fat_tip	If Pou becomes Fat, wait for it to go back to normal or exercise by playing games in the Game Room!\n\nOr use a Fat Burner Potion in the Lab!
+7f0700da	string/potions	Potions
+7f0700db	string/potion_small_health	Small Health
+7f0700dc	string/potion_health	Health Potion
+7f0700dd	string/potion_health_desc	Adds #% Health
+7f0700de	string/potion_fat_burner	Fat Burner
+7f0700df	string/potion_fat_burner_desc	Removes Extra Fat
+7f0700e0	string/potion_energizer	Energizer
+7f0700e1	string/potion_energizer_desc	Adds 100% Energy
+7f0700e2	string/potion_max	Max Potion
+7f0700e3	string/potion_max_desc	100% All Stats
+7f0700e4	string/potion_hunger	Hunger Potion
+7f0700e5	string/potion_hunger_desc	Makes Pou Hungry
+7f0700e6	string/potion_adult	Adult Potion
+7f0700e7	string/potion_adult_desc	Jump to Adult Size!
+7f0700e8	string/potion_baby	Baby Potion
+7f0700e9	string/potion_baby_desc	Back to Baby Size!
+7f0700ea	string/outfits	Outfits
+7f0700eb	string/shirts	Shirts
+7f0700ec	string/coats	Coats
+7f0700ed	string/dresses	Dresses
+7f0700ee	string/dresses_plain	Plain
+7f0700ef	string/dresses_dotted	Dotted
+7f0700f0	string/suits	Suits
+7f0700f1	string/jerseys	Jerseys
+7f0700f2	string/military	Military
+7f0700f3	string/classic	Classic
+7f0700f4	string/animals	Animals
+7f0700f5	string/panda	Panda
+7f0700f6	string/hamster	Hamster
+7f0700f7	string/mouse	Mouse
+7f0700f8	string/frog	Frog
+7f0700f9	string/bunny	Bunny
+7f0700fa	string/dog	Dog
+7f0700fb	string/german_shepherd	German Shepherd
+7f0700fc	string/boxer_dog	Boxer
+7f0700fd	string/labrador	Labrador
+7f0700fe	string/dalmatian	Dalmatian
+7f0700ff	string/cat	Cat
+7f070100	string/tiger	Tiger
+7f070101	string/bee	Bee
+7f070102	string/ladybug	Ladybug
+7f070103	string/butterfly	Butterfly
+7f070104	string/cow	Cow
+7f070105	string/christmas	Christmas
+7f070106	string/santa	Santa
+7f070107	string/elf	Elf
+7f070108	string/snowpou	Snowpou
+7f070109	string/reindeer	Reindeer
+7f07010a	string/halloween	Halloween
+7f07010b	string/mummy	Mummy
+7f07010c	string/pumpkin	Pumpkin
+7f07010d	string/devil	Devil
+7f07010e	string/frankenpou	Frankenpou
+7f07010f	string/ninja	Ninja
+7f070110	string/smart	Smart
+7f070111	string/shy	Shy
+7f070112	string/swim_shorts	Swim Shorts
+7f070113	string/angel	Angel
+7f070114	string/skeleton	Skeleton
+7f070115	string/bat	Bat
+7f070116	string/hats	Hats
+7f070117	string/pirate	Pirate
+7f070118	string/witch	Witch
+7f070119	string/gnome	Gnome
+7f07011a	string/eyeglasses	Eyeglasses
+7f07011b	string/glass_color	Glass Color
+7f07011c	string/neckwear	Neckwear
+7f07011d	string/pearls	Pearls
+7f07011e	string/scarves	Scarves
+7f07011f	string/stickers	Stickers
+7f070120	string/remove_sticker	Remove Sticker
+7f070121	string/shoes	Shoes
+7f070122	string/pillows	Pillows
+7f070123	string/balls	Balls
+7f070124	string/ping_pong	Ping Pong
+7f070125	string/tennis	Tennis
+7f070126	string/basketball	Basketball
+7f070127	string/volleyball	Volleyball
+7f070128	string/football	Football
+7f070129	string/countries	Countries
+7f07012a	string/teams	Teams
+7f07012b	string/beach_balls	Beach Balls
+7f07012c	string/bowling	Bowling
+7f07012d	string/flowers	Flowers
+7f07012e	string/flower	Flower
+7f07012f	string/tulips	Tulips
+7f070130	string/roses	Roses
+7f070131	string/select_flower	Select Flower
+7f070132	string/roofs	Roofs
+7f070133	string/roof_tiles	Tiles
+7f070134	string/scenes	Scenes
+7f070135	string/forest	Forest
+7f070136	string/snow	Snow
+7f070137	string/beach	Beach
+7f070138	string/season_fall	Fall
+7f070139	string/car	Car
+7f07013a	string/car_models	Models
+7f07013b	string/car_colors	Colors
+7f07013c	string/car_wheels	Wheels
+7f07013d	string/car_engine	Engine
+7f07013e	string/car_engine_txt	A higher level makes the car faster.
+7f07013f	string/car_suspensions	Suspensions
+7f070140	string/car_suspensions_txt	A higher level makes the car less bouncy.
+7f070141	string/car_tires	Tires
+7f070142	string/car_tires_txt	A higher level makes the tires less slippery.
+7f070143	string/terrain	Terrain
+7f070144	string/select_terrain	Select Terrain
+7f070145	string/terrain_grass	Grass
+7f070146	string/terrain_snow	Snow
+7f070147	string/terrain_mud	Mud
+7f070148	string/terrain_rocks	Rocks
+7f070149	string/terrain_moon	Moon
+7f07014a	string/pet	Pet
+7f07014b	string/walk_pet	Walk
+7f07014c	string/pet_tip	Awww, cute pet!\n\nTap on the Shop icon to personalize it!
+7f07014d	string/pet_kinds	Kinds
+7f07014e	string/pet_dog	Puppy
+7f07014f	string/pet_cat	Kitty
+7f070150	string/pet_rabbit	Bunny
+7f070151	string/pet_pig	Piggy
+7f070152	string/pet_cow	Cow
+7f070153	string/pet_hamster	Hamster
+7f070154	string/pet_monkey	Monkey
+7f070155	string/pet_body_colors	Body
+7f070156	string/pet_head_colors	Head
+7f070157	string/pet_nose_colors	Nose
+7f070158	string/pet_feet_colors	Feet
+7f070159	string/colors	Colors
+7f07015a	string/select_color	Select Color
+7f07015b	string/black	Black
+7f07015c	string/brown	Brown
+7f07015d	string/yellow	Yellow
+7f07015e	string/gold	Gold
+7f07015f	string/orange	Orange
+7f070160	string/red	Red
+7f070161	string/rose	Rose
+7f070162	string/fuschia	Fuschia
+7f070163	string/magenta	Magenta
+7f070164	string/purple	Purple
+7f070165	string/violet	Violet
+7f070166	string/blue	Blue
+7f070167	string/turquoise	Turquoise
+7f070168	string/cyan	Cyan
+7f070169	string/aqua	Aqua
+7f07016a	string/green	Green
+7f07016b	string/lime	Lime
+7f07016c	string/white	White
+7f07016d	string/pink	Pink
+7f07016e	string/salmon	Salmon
+7f07016f	string/olive	Olive
+7f070170	string/grey	Grey
+7f070171	string/hazel	Hazel
+7f070172	string/transparent	Transparent
+7f070173	string/size	Size
+7f070174	string/adult	Adult
+7f070175	string/child	Child
+7f070176	string/baby	Baby
+7f070177	string/adult_needs	Pou needs to be an Adult to wear this!
+7f070178	string/adult_use	Wait until Pou grows up, or use an Adult Potion now!
+7f070179	string/level	Level
+7f07017a	string/next_level	next level
+7f07017b	string/max_level	max level reached
+7f07017c	string/locked	Locked!
+7f07017d	string/locked_text	This item is locked! You can either wait until you unlock it, or unlock it now for # coins.
+7f07017e	string/locked_wait	Wait
+7f07017f	string/locked_unlock	Unlock
+7f070180	string/buy	Buy
+7f070181	string/confirm_buy	Buy?
+7f070182	string/confirm_buy_text	Do you want to buy this for # coins?
+7f070183	string/confirm_buy_next_level_text	Do you want to buy the next level for # coins?
+7f070184	string/not_enough_coins	Not enough coins!
+7f070185	string/coins_to_buy	You need # more coins in order to buy this.
+7f070186	string/coins_to_unlock	You need # more coins in order to unlock this.
+7f070187	string/coins_collect_buy	Play games to collect coins, or buy more coins now!
+7f070188	string/coins_title	Get Coins
+7f070189	string/games	Games
+7f07018a	string/game1_desc	Feed Pou! Careful not to miss or feed it bad things!
+7f07018b	string/game2_desc	How high can Pou reach? Try to jump on as many platforms without falling!
+7f07018c	string/game3_desc	Pou likes to fall! Be careful not to hit any cloud!
+7f07018d	string/game4_desc	Drag Pous to match 3 or more adjacent Pous of the same color!
+7f07018e	string/game5_desc	Some Pous are sad! Tap the Sad Pous! Be careful not to tap Happy Pous!
+7f07018f	string/game6_desc	Memorize the sequence of sounds! Tap on the correct order of Pous!
+7f070190	string/game7_desc	Shoot Pou to pop all Pous! Be careful not to reach the bottom!
+7f070191	string/game8_desc	Play with a friend the classic Tic Tac Toe!
+7f070192	string/game9_desc	Match 4 Pous in a row, column or diagonally! Play online with a friend!
+7f070193	string/game10_desc	Where's Pou?\nUnder which cup?
+7f070194	string/game11_desc	Tap on 3 or more adjacent Pous of the same color! Be quick!
+7f070195	string/game12_desc	Tap on Pous until they are all the same color!
+7f070196	string/game13_desc	Match all pairs of cards before the time runs out!
+7f070197	string/game14_desc	Connect all Pous! But don't leave empty spaces!
+7f070198	string/game15_desc	Shoot the ball to get as many consecutive goals as you can!
+7f070199	string/game16_desc	Touch the screen to lift Pou upwards! Don't hit any cloud!
+7f07019a	string/game17_desc	Tap to jump off the cliffs! Don't fall! You can double-jump too!
+7f07019b	string/game18_desc	Throw the floater in the pool so that Pou jumps on it!
+7f07019c	string/game19_desc	Tap on the left to hop, or right to double-hop! Don't fall in the water!
+7f07019d	string/game20_desc	Tap on the left to hop left, or right to hop right! Don't fall!
+7f07019e	string/game21_desc	Tap on the right to drive forward, or left to drive backward! Don't fall!
+7f07019f	string/game22_desc	Swipe your finger to go up or down! Don't fall or hit anything!
+7f0701a0	string/game23_desc	Find the word! Drag your finger to connect letters!
+7f0701a1	string/game24_desc	Remove the next obstacle with your finger: up, right or down!
+7f0701a2	string/game25_desc	Tap the screen to go upward. Don't fall or hit anything!
+7f0701a3	string/game26_desc	Use your finger to aim the ball and shoot into the hoop!
+7f0701a4	string/game27_desc	Move your hand so Pou can tumble down! Don't stop!
+7f0701a5	string/game_ate_bad	Pou ate a bad thing!
+7f0701a6	string/game_missed_x	You missed #!
+7f0701a7	string/game_fell	Pou fell!
+7f0701a8	string/game_hit_cloud	Pou hit a cloud!
+7f0701a9	string/game_hit_x_clouds	Pou hit # clouds!
+7f0701aa	string/game_hit_wall	Pou hit a wall!
+7f0701ab	string/game_hit_rock	Pou hit a rock!
+7f0701ac	string/game_time_up	Time's up!
+7f0701ad	string/game_tapped_x_happy	Tapped # happy Pous!
+7f0701ae	string/game_no_room	No more room!
+7f0701af	string/game_nobody_wins	Nobody wins
+7f0701b0	string/game_you_win	You win!
+7f0701b1	string/game_x_wins	# wins
+7f0701b2	string/game_your_turn	Your turn
+7f0701b3	string/game_x_turn	#'s turn
+7f0701b4	string/game_giveup	Surrender? :(
+7f0701b5	string/game_giveup_text	Do you want to give up?
+7f0701b6	string/game_giveup_lose	If you do, you will lose this time.
+7f0701b7	string/game_gaveup	Gave up
+7f0701b8	string/game_wrong_pou	Wrong Pou!
+7f0701b9	string/game_wrong_cup	Wrong cup!
+7f0701ba	string/select_game	Select Game
+7f0701bb	string/play_games	Play Games
+7f0701bc	string/game_colors	Game Colors
+7f0701bd	string/too_tired	Too Tired!
+7f0701be	string/too_tired_text	Pou is too tired to play! Either let it sleep, or use an Energizer Potion.
+7f0701bf	string/paused	Paused
+7f0701c0	string/play	Play
+7f0701c1	string/resume	Resume
+7f0701c2	string/restart	Restart
+7f0701c3	string/quit	Quit
+7f0701c4	string/high_scores	High Scores
+7f0701c5	string/scores_alltime	All Time
+7f0701c6	string/scores_today	Today
+7f0701c7	string/scores_week	This Week
+7f0701c8	string/scores_month	This Month
+7f0701c9	string/achievements	Achievements
+7f0701ca	string/achievement_unlocked	Achievement Unlocked!
+7f0701cb	string/for_1st_time	for the 1st time
+7f0701cc	string/once	once
+7f0701cd	string/twice	twice
+7f0701ce	string/x_times	# times
+7f0701cf	string/eat	Eat
+7f0701d0	string/ate	Ate
+7f0701d1	string/ate_each_kind	Ate each kind of
+7f0701d2	string/eat_all	Eat All
+7f0701d3	string/ate_all_kinds	Ate all kinds of
+7f0701d4	string/clean	Clean
+7f0701d5	string/cleaned	Cleaned
+7f0701d6	string/heal	Heal
+7f0701d7	string/healed	Healed
+7f0701d8	string/energize	Energize
+7f0701d9	string/energized	Energized
+7f0701da	string/ate_x_food_game	Ate # food in
+7f0701db	string/reached_x_meters_game	Reached # meters in
+7f0701dc	string/reached_x_m_game	Reached # m. in
+7f0701dd	string/matched_x_pous_game	Matched # Pous in
+7f0701de	string/tapped_x_pous_game	Tapped # Pous in
+7f0701df	string/tapped_x_sad_pous_game	Tapped # sad Pous in
+7f0701e0	string/popped_x_pous_game	Popped # Pous in
+7f0701e1	string/avoided_x_clouds_game	Avoided # clouds in
+7f0701e2	string/scored_x_goals	Scored # consecutive goals
+7f0701e3	string/found_pou_x_times_game	Found Pou # times in
+7f0701e4	string/scored_x_game	Scored # in
+7f0701e5	string/won_round_x_game	Won round # in
+7f0701e6	string/watered_flowers	Watered the flowers
+7f0701e7	string/pou_store	Pou Store
+7f0701e8	string/pou_store_text	Do you want to visit the Pou Store, where you can buy real things like mugs and t-shirts?
+7f0701e9	string/cancel	Cancel
+7f0701ea	string/yes	Yes
+7f0701eb	string/no	No
+7f0701ec	string/change	Change
+7f0701ed	string/share	Share
+7f0701ee	string/settings	Settings
+7f0701ef	string/sound	Sound
+7f0701f0	string/music	Music
+7f0701f1	string/notifications	Notifications
+7f0701f2	string/account	Account
+7f0701f3	string/login	Login
+7f0701f4	string/save_game	Save Game
+7f0701f5	string/save	Save
+7f0701f6	string/logout	Log Out
+7f0701f7	string/email	Email
+7f0701f8	string/enter_your_email	Enter Your Email
+7f0701f9	string/email_note	To play with your previous Pou, enter your previous email.
+7f0701fa	string/email_hint	your@email.com
+7f0701fb	string/email_used	Sorry, email already used for another account. Try again.
+7f0701fc	string/new_user	Hello, New Pou ^_^
+7f0701fd	string/confirm_email	You're sure this is your email?
+7f0701fe	string/login_error	Oh no! There was a problem loading your Pou. Please try again or contact us.
+7f0701ff	string/nickname	Nickname
+7f070200	string/select_nickname	Choose Your Nickname
+7f070201	string/nickname_info	Friends can memorize your Pou's nickname! You can change it later.
+7f070202	string/nickname_taken	Sorry, nickname already taken. Try again.
+7f070203	string/nickname_invalid	Sorry, nickname not valid.\nExample: pou_123 (no space)\nStart with letter, 3–15 max
+7f070204	string/password	Password
+7f070205	string/enter_password	Enter Your Password
+7f070206	string/new_password	Enter a New Password
+7f070207	string/password_check	Email
+7f070208	string/password_sent	We sent you a new password to #
+7f070209	string/password_resend	Send me a new password
+7f07020a	string/password_incorrect	Incorrect password. Check # and try again
+7f07020b	string/password_incorrect_old	Old password incorrect
+7f07020c	string/password_changed	Password changed
+7f07020d	string/password_memorize	Please memorize it! ^_^
+7f07020e	string/update_title	You Must Update
+7f07020f	string/update_text	Sorry, you must update the app to continue.
+7f070210	string/update_wait	If you can't see the update now then wait a few days.
+7f070211	string/logout_title	Log Out? *_*
+7f070212	string/logout_info	You can play again with this Pou by entering your email
+7f070213	string/friends	Friends
+7f070214	string/friends_tip	You can visit other Pous!\n\nTap the small Pou icon then select Friends!
+7f070215	string/friends_i_like	Favorites
+7f070216	string/friends_like_me	Likers
+7f070217	string/visitors	Visitors
+7f070218	string/guestbook	Guestbook
+7f070219	string/search	Search
+7f07021a	string/by_nickname	By Nickname
+7f07021b	string/by_email	By Email
+7f07021c	string/enter_nickname	Enter the Nickname
+7f07021d	string/enter_email	Enter the Email
+7f07021e	string/random_pou	Random Pou
+7f07021f	string/friend_not_found	Friend Not Found
+7f070220	string/top_likes	Top Likes
+7f070221	string/load_more	Load More
+7f070222	string/select_friend	Select Friend
+7f070223	string/new_message	New Message
+7f070224	string/msg_1	Hello #! ^_^
+7f070225	string/msg_2	How are you?
+7f070226	string/msg_3	I'm fine, thank you!
+7f070227	string/msg_4	You're cute! ^_^
+7f070228	string/msg_5	Nice house!
+7f070229	string/msg_6	Nice clothes!
+7f07022a	string/msg_7	Nice ball!
+7f07022b	string/msg_8	Nice achievements!
+7f07022c	string/msg_9	I like you! ^_^
+7f07022d	string/msg_10	Let's be friends!
+7f07022e	string/msg_11	Thanks for liking me!
+7f07022f	string/msg_12	Let's play together!
+7f070230	string/msg_13	Congratulations!
+7f070231	string/msg_14	Thank you! ^_^
+7f070232	string/msg_15	Have a nice day!
+7f070233	string/msg_16	Good night! Zzz
+7f070234	string/msg_17	Nice garden!
+7f070235	string/msg_18	Nice car!
+7f070236	string/help	Help
+7f070237	string/multiplayer_tip	To play with the friends around you, one player should create a game, and the others should join the game.\n\nAt home you can connect to the same Wi-Fi network, and outside you can use Bluetooth.\n\nOutside, the game creator can also turn on the 'Portable Wi-Fi Hotspot' feature (if supported), because Bluetooth doesn't always work between all devices (iOS and Android). Sometimes one device can connect to another but not the other way around.
+7f070238	string/create_game	Create Game
+7f070239	string/join_game	Join Game
+7f07023a	string/searching	Searching…
+7f07023b	string/game_already_started	Sorry, game has already statred.
+7f07023c	string/game_full	Sorry, game is full.
+7f07023d	string/player_left_game	# left the game.
+7f07023e	string/not_enough_players	This game needs at least # players to start. Ask the friends around you to join this game.
+7f07023f	string/create_game_password	Create Game Password
+7f070240	string/enter_game_password	Enter Game Password
+7f070241	string/diff_game_versions	Sorry, you have different game versions. Try to update the app.
+7f070242	string/cannot_connect_game	Sorry, cannot connect to this game.
+7f070243	string/cannot_connect_bluetooth_device	Sorry, cannot connect to this Blueooth device.
+7f070244	string/unpair_bluetooth_device	Make sure it is still connected to Bluetooth, then try to 'unpair' it in the Bluetooth system settings.
+7f070245	string/connection_lost	Sorry, the connection was lost.
+7f070246	string/no_bluetooth_support	Sorry, your device doesn't support Bluetooth. Try to update your system.
+7f070247	string/wifi_connected	You are connected to the Wi-Fi network '#'.
+7f070248	string/wifi_connected_waiting	Other players should also connect to this Wi-Fi network to be able to join this game using Wi-Fi.
+7f070249	string/wifi_connected_searching	If you can't see a game, then make sure that you are connected to the same Wi-Fi network as the other players.
+7f07024a	string/wifi_hotspot	Your device is acting as a Wi-Fi hotspot.
+7f07024b	string/wifi_hotspot_waiting	Other players should connect to your device's Wi-Fi in order to join this game using Wi-Fi.
+7f07024c	string/wifi_hotspot_searching	As a result, you cannot join other games using Wi-Fi. Try to create a game instead.
+7f07024d	string/wifi_disconnected	You are not connected to any Wi-Fi network.
+7f07024e	string/wifi_disconnected_waiting	Connect to a Wi-Fi network so that other players can join this game using Wi-Fi.
+7f07024f	string/wifi_disconnected_searching	Connect to a Wi-Fi network to be able to join a game using Wi-Fi.
+7f070250	string/bluetooth_connected_waiting	Your Bluetooth name is '#', and other players can join this game using Bluetooth. Do you want to disable Bluetooth?
+7f070251	string/bluetooth_connected_hidden	Your Bluetooth name is '#', but it's hidden from other players who want to join this game using Bluetooth. Do you want to make it visible?
+7f070252	string/bluetooth_connected_searching	Your Bluetooth is on and you are searching for nearby devices. If you can't find a device, then make sure that it has enabled Bluetooth and is visible.
+7f070253	string/bluetooth_disconnected_waiting	Your Bluetooth is off, and other players can't join this game using Bluetooth. Do you want to enable Bluetooth?
+7f070254	string/bluetooth_disconnected_searching	Your Bluetooth is off. Do you want to enable Bluetooth?
+7f070255	string/remove_player_confirm	Do you want to remove this player from the game?
+7f070256	string/removed_from_game	You were removed from the game.
+7f080000	integer/google_play_services_version	4323000

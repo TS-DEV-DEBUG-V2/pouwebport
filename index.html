@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Pou</title>
+<link rel="icon" href="icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* portrait game: 9:16, as large as the window allows */
+  #canvas { width: min(100vw, calc(100dvh * 9 / 16)); aspect-ratio: 9 / 16; display: block; background: #000; outline: none; }
+
+  /* the game's dialogs (AlertDialog) */
+  .ovl { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); z-index: 6; }
+  .dlg { background: #fbfaff; color: #1c1a24; border-radius: 14px; padding: 18px 18px 10px; width: 300px; max-width: 86%;
+         font: 15px/1.4 system-ui, sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .dlg h3 { margin: 0 0 8px; font-size: 17px; }
+  .dlg p { margin: 0 0 14px; white-space: pre-wrap; }
+  .dlg input { width: 100%; box-sizing: border-box; font: 16px system-ui, sans-serif; padding: 8px; margin: 0 0 12px; border: 1px solid #bbb; border-radius: 6px; }
+  .dlg .btns { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+  .dlg button { border: 0; background: none; color: #8a5a2b; font: 600 14px system-ui, sans-serif; padding: 8px 10px; cursor: pointer; border-radius: 6px; }
+  .dlg button:hover { background: #f3ebe2; }
+  #toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); z-index: 6; max-width: 80%; padding: 8px 14px;
+           background: rgba(30,30,30,.9); color: #eee; font: 14px system-ui, sans-serif; border-radius: 16px; pointer-events: none;
+           opacity: 0; transition: opacity .25s; text-align: center; }
+  #toast.on { opacity: 1; }
+
+  #fps { position: fixed; left: 6px; top: 6px; z-index: 5; padding: 3px 8px; font: 12px ui-monospace, Consolas, monospace; color: #9f9;
+         background: rgba(20,20,20,.7); border-radius: 4px; pointer-events: none; display: none; }
+  #tools { position: fixed; right: 6px; top: 6px; z-index: 5; display: flex; flex-direction: row; gap: 4px; }
+  #tools button { padding: 4px 10px; font: 12px system-ui, sans-serif; color: #bbb; background: rgba(20,20,20,.7);
+                  border: 1px solid #444; border-radius: 6px; cursor: pointer; opacity: .6; }
+  #tools button:hover { opacity: 1; }
+  #tools button.off { color: #666; }
+
+  #logview { position: fixed; inset: 36px 10px 10px auto; width: min(760px, calc(100vw - 20px)); z-index: 5; display: none;
+             background: rgba(10,10,10,.92); color: #cfcfcf; font: 11px/1.4 ui-monospace, Consolas, monospace; border: 1px solid #333;
+             border-radius: 8px; padding: 8px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+  #logview .e { color: #ff7b7b; } #logview .w { color: #f1c26b; } #logview .o { color: #7bd88f; }
+
+  #status { position: fixed; left: 0; right: 0; bottom: 12px; color: #ccc; font: 14px system-ui, sans-serif;
+            text-align: center; pointer-events: none; font-variant-numeric: tabular-nums; }
+  #status.failed { color: #ff7b7b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="canvas" width="720" height="1280" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+</div>
+<div id="toast"></div>
+<div id="fps"></div>
+<div id="tools">
+  <button id="bSound" title="Sound on/off">Sound</button>
+  <button id="bLog" title="Show the game log">Log</button>
+</div>
+<div id="logview"></div>
+<div id="status">Loading…</div>
+<script>
+// The page: shows the canvas, forwards input, plays sound, shows the game's dialogs and keeps the log. The game itself
+// (Pou's Java code, compiled to JavaScript) runs in game_worker.js, so the page never freezes.
+'use strict';
+// ---------------------------------------------------------------- log (bounded ring, rendered only while open)
+const LOG_MAX = 20000;
+const lines = [], kinds = [];
+const view = document.getElementById('logview');
+let open = false, timer = 0;
+function cls(s) {
+  if (/FATAL|Exception|error|failed/i.test(s)) return 'e';
+  if (/warn|offline|unhandled|refused/i.test(s)) return 'w';
+  if (/done|ready|started/i.test(s)) return 'o';
+  return '';
+}
+function out(s, c) {
+  lines.push(String(s)); kinds.push(c || '');
+  if (lines.length > LOG_MAX) { lines.splice(0, lines.length - LOG_MAX); kinds.splice(0, kinds.length - LOG_MAX); }
+}
+function draw() {
+  const atEnd = view.scrollTop + view.clientHeight >= view.scrollHeight - 20;
+  const frag = document.createDocumentFragment(), from = Math.max(0, lines.length - 4000);
+  for (let i = from; i < lines.length; i++) {
+    const d = document.createElement('div'), k = kinds[i] || cls(lines[i]);
+    if (k) d.className = k;
+    d.textContent = lines[i]; frag.appendChild(d);
+  }
+  view.textContent = ''; view.appendChild(frag);
+  if (atEnd) view.scrollTop = view.scrollHeight;
+}
+document.getElementById('bLog').onclick = () => {
+  open = !open;
+  view.style.display = open ? 'block' : 'none';
+  document.getElementById('bLog').textContent = open ? 'Close' : 'Log';
+  clearInterval(timer);
+  if (open) { draw(); view.scrollTop = view.scrollHeight; timer = setInterval(draw, 1000); } else view.textContent = '';
+};
+if (/[?&]debug=1/.test(location.search)) document.getElementById('bLog').click();
+window.gameLog = lines;
+const canvas = document.getElementById('canvas');   // 720x1280 backing size, fixed
+
+// ---------------------------------------------------------------- the game worker
+const status = document.getElementById('status');
+const worker = new Worker('game_worker.js?v=9989732d85' + location.search);
+const send = (t, m = {}, tr) => worker.postMessage(Object.assign({t}, m), tr || []);
+const ls = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('pou.')) ls[k] = localStorage.getItem(k); }
+const off = canvas.transferControlToOffscreen();
+send('init', {canvas: off, ls, w: canvas.width, h: canvas.height, hidden: document.hidden}, [off]);
+
+// ---------------------------------------------------------------- sound (Web Audio; starts on the first click or key)
+let muted = false; try { muted = localStorage.getItem('pou.muted') === '1'; } catch (e) {}
+const bSound = document.getElementById('bSound'), paintSound = () => bSound.classList.toggle('off', muted); paintSound();
+let ctx = null, master = null;
+const sounds = new Map();          // sound id -> {path, buf, decoding, waiters}
+const streams = new Map();         // stream id -> {src, gain, pan, sound, loop, vol, rate, paused, at, started}
+const pending = [];                // messages queued before the AudioContext exists
+const startAudio = () => {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  try { ctx = new AudioContext({latencyHint: 'interactive'}); } catch (e) { out('[audio] could not start: ' + e, 'e'); return; }
+  master = ctx.createGain(); master.gain.value = muted ? 0 : 1; master.connect(ctx.destination);
+  out('[audio] started at ' + ctx.sampleRate + ' Hz', 'o');
+  for (const m of pending.splice(0)) audioMsg(m);
+};
+const decode = s => {
+  if (s.buf || s.decoding || !ctx) return;
+  s.decoding = true;
+  fetch('apk/' + s.path).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(buf => {
+    s.buf = buf; for (const f of s.waiters.splice(0)) f();
+  }).catch(e => out('[audio] could not decode ' + s.path + ': ' + e, 'w'));
+};
+const vol = (st) => { if (st.gain) st.gain.gain.value = st.vol; if (st.pan) st.pan.pan.value = st.panv; };
+const startStream = (id, st) => {
+  const s = sounds.get(st.sound); if (!s) return;
+  if (!s.buf) { s.waiters.push(() => { if (streams.get(id) === st && !st.src && !st.paused) startStream(id, st); }); decode(s); return; }
+  const src = ctx.createBufferSource(); src.buffer = s.buf; src.loop = st.loop; src.playbackRate.value = st.rate;
+  const g = ctx.createGain(); st.gain = g;
+  if (ctx.createStereoPanner) { st.pan = ctx.createStereoPanner(); src.connect(g); g.connect(st.pan); st.pan.connect(master); } else { src.connect(g); g.connect(master); }
+  vol(st);
+  src.onended = () => { if (st.src === src) { st.src = null; if (!st.loop && !st.paused) streams.delete(id); } };
+  const at = st.at || 0; src.start(0, st.loop ? at % s.buf.duration : at); st.started = ctx.currentTime - at; st.src = src;
+};
+const stopSrc = st => { if (st.src) { try { st.src.stop(); } catch (e) {} st.src = null; } };
+// PCM streams (AudioTrack): chunks scheduled back to back
+const pcms = new Map();            // handle -> {ch, rate, gain, t}
+function audioMsg(m) {
+  if (!ctx) { if (m.op !== 'load') pending.push(m); else { sounds.set(m.id, {path: m.path, waiters: []}); pending.push({op: 'decode', id: m.id}); } return; }
+  switch (m.op) {
+    case 'load': if (!sounds.has(m.id)) sounds.set(m.id, {path: m.path, waiters: []}); decode(sounds.get(m.id)); break;
+    case 'decode': decode(sounds.get(m.id)); break;
+    case 'play': {
+      const v = Math.max(m.l, m.r), st = {sound: m.sound, loop: m.loop !== 0, vol: v, panv: v > 0 ? (m.r - m.l) / v : 0, rate: m.rate || 1, at: 0};
+      streams.set(m.id, st); startStream(m.id, st); break;
+    }
+    case 'stop': { const st = streams.get(m.id); if (st) { st.paused = false; stopSrc(st); streams.delete(m.id); } break; }
+    case 'pause': {
+      const st = streams.get(m.id); if (!st) break;
+      if (m.p && !st.paused) { st.paused = true; if (st.src) st.at = ctx.currentTime - st.started; stopSrc(st); }
+      else if (!m.p && st.paused) { st.paused = false; startStream(m.id, st); }
+      break;
+    }
+    case 'vol': { const st = streams.get(m.id); if (st) { const v = Math.max(m.l, m.r); st.vol = v; st.panv = v > 0 ? (m.r - m.l) / v : 0; vol(st); } break; }
+    case 'rate': { const st = streams.get(m.id); if (st) { st.rate = m.r; if (st.src) st.src.playbackRate.value = m.r; } break; }
+    case 'loop': { const st = streams.get(m.id); if (st) { st.loop = m.l; if (st.src) st.src.loop = m.l; } break; }
+    case 'pcm-open': { const g = ctx.createGain(); g.connect(master); pcms.set(m.h, {ch: m.ch, rate: m.rate, gain: g, t: 0}); break; }
+    case 'pcm': {
+      const p = pcms.get(m.h); if (!p) break;
+      const frames = m.data.length / p.ch, b = ctx.createBuffer(p.ch, frames, m.rate);
+      for (let c = 0; c < p.ch; c++) { const d = b.getChannelData(c); for (let i = 0; i < frames; i++) d[i] = m.data[i * p.ch + c] / 32768; }
+      const src = ctx.createBufferSource(); src.buffer = b; src.connect(p.gain);
+      p.t = Math.max(p.t, ctx.currentTime + 0.03); src.start(p.t); p.t += frames / m.rate; p.srcs = (p.srcs || []).filter(s => s.end > ctx.currentTime); p.srcs.push({src, end: p.t});
+      break;
+    }
+    case 'pcm-vol': { const p = pcms.get(m.h); if (p) p.gain.gain.value = Math.min(1, m.v); break; }
+    case 'pcm-stop': { const p = pcms.get(m.h); if (p) { for (const s of p.srcs || []) try { s.src.stop(); } catch (e) {} p.srcs = []; p.t = 0; } break; }
+  }
+}
+bSound.onclick = () => {
+  muted = !muted; if (master) master.gain.value = muted ? 0 : 1;
+  try { localStorage.setItem('pou.muted', muted ? '1' : '0'); } catch (e) {}
+  startAudio(); paintSound();
+};
+
+// ---------------------------------------------------------------- microphone (Pou repeats what you say)
+let mic = null;
+async function micStart(rate) {
+  if (mic) return;
+  mic = {rate, on: true};
+  try {
+    startAudio();
+    const s = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+    if (!mic || !mic.on) { s.getTracks().forEach(t => t.stop()); return; }
+    const src = ctx.createMediaStreamSource(s), proc = ctx.createScriptProcessor(4096, 1, 1), sink = ctx.createGain();
+    sink.gain.value = 0; proc.connect(sink); sink.connect(ctx.destination); src.connect(proc);
+    const step = ctx.sampleRate / rate; let pos = 0;
+    proc.onaudioprocess = e => {
+      const x = e.inputBuffer.getChannelData(0), outN = Math.floor((x.length - pos) / step), o = new Int16Array(Math.max(0, outN));
+      for (let i = 0; i < outN; i++) { const v = x[Math.floor(pos + i * step)]; o[i] = Math.max(-32768, Math.min(32767, v * 32767)); }
+      pos = pos + outN * step - x.length;
+      send('mic', {data: o}, [o.buffer]);
+    };
+    Object.assign(mic, {s, src, proc, sink});
+    out('[mic] listening', 'o');
+  } catch (e) { out('[mic] not available: ' + e, 'w'); mic = null; }         // the game asks again next time
+}
+function micStop() {
+  if (!mic) return; mic.on = false;
+  try { mic.proc && mic.proc.disconnect(); mic.src && mic.src.disconnect(); mic.s && mic.s.getTracks().forEach(t => t.stop()); } catch (e) {}
+  mic = null;
+}
+
+// ---------------------------------------------------------------- dialogs and toasts
+let dlgBox = null;
+function dialog(m) {
+  closeDialog();
+  const ovl = document.createElement('div'); ovl.className = 'ovl';
+  const box = document.createElement('div'); box.className = 'dlg'; ovl.appendChild(box);
+  if (m.title) { const h = document.createElement('h3'); h.textContent = m.title; box.appendChild(h); }
+  if (m.msg) { const p = document.createElement('p'); p.textContent = m.msg; box.appendChild(p); }
+  let input = null;
+  if (m.text !== null && m.text !== undefined || m.hint) {
+    input = document.createElement('input');
+    const cls = m.inputType & 0xf, var_ = m.inputType & 0xff0;
+    input.type = var_ === 0x80 ? 'password' : var_ === 0x20 ? 'email' : 'text';
+    input.value = m.text || ''; input.placeholder = m.hint || ''; input.autocomplete = 'off';
+    box.appendChild(input);
+  }
+  const answer = (b) => { closeDialog(); send('dlg', {id: m.id, b, text: input ? input.value : null}); canvas.focus(); };
+  const btns = document.createElement('div'); btns.className = 'btns';
+  // Android order: neutral on the left, then negative, positive on the right
+  for (const [label, b] of [[m.neu, 2], [m.neg, 1], [m.pos, 0]]) {
+    if (!label) continue;
+    const e = document.createElement('button'); e.textContent = label; e.onclick = () => answer(b); btns.appendChild(e);
+  }
+  box.appendChild(btns);
+  if (m.inputType !== -1) ovl.addEventListener('pointerdown', e => { if (e.target === ovl) answer(-1); });
+  ovl.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape' && m.inputType !== -1) answer(-1);
+    if (e.key === 'Enter' && input && m.pos) answer(0);
+  });
+  document.body.appendChild(ovl); dlgBox = ovl;
+  if (input) setTimeout(() => input.focus(), 0);
+}
+function closeDialog() { if (dlgBox) { dlgBox.remove(); dlgBox = null; } }
+let toastTimer = 0;
+function toast(s) { const t = document.getElementById('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3000); }
+
+// ---------------------------------------------------------------- input -> worker (canvas pixels)
+const toCanvas = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) * canvas.width / r.width, (e.clientY - r.top) * canvas.height / r.height]; };
+const down = new Set();
+for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'])
+  canvas.addEventListener(type, e => {
+    e.preventDefault();
+    if (type === 'pointerdown') { startAudio(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} canvas.focus(); down.add(e.pointerId); }
+    else if (!down.has(e.pointerId)) return;                  // mouse moving without a button
+    if (type === 'pointerup' || type === 'pointercancel') down.delete(e.pointerId);
+    const [x, y] = toCanvas(e);
+    send('touch', {a: type === 'pointerdown' ? 0 : type === 'pointerup' ? 1 : type === 'pointermove' ? 2 : 3, id: e.pointerId, x, y});
+  });
+// keys: Escape / Backspace = Android back; arrows / A D tilt the "phone" for Pou's tilt games
+const tiltKeys = {ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1}, held = new Set();
+let motion = false;                                   // a real accelerometer took over
+const sendKeyTilt = () => {
+  if (motion) return;
+  let d = 0; for (const k of held) d += tiltKeys[k];
+  d = Math.max(-1, Math.min(1, d));
+  // Android: tilting the left edge down gives +x
+  send('tilt', {v: [-d * 4.5, 0, 9.81]});
+};
+addEventListener('keydown', e => {
+  if (dlgBox) return;
+  startAudio();
+  if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (!e.repeat) { send('key', {code: 4, down: true}); send('key', {code: 4, down: false}); } }
+  if (e.code in tiltKeys) { e.preventDefault(); if (!held.has(e.code)) { held.add(e.code); sendKeyTilt(); } }
+});
+addEventListener('keyup', e => { if (held.delete(e.code)) sendKeyTilt(); });
+addEventListener('blur', () => { if (held.size) { held.clear(); sendKeyTilt(); } });
+// a phone's own tilt (iOS asks for permission on the first touch; its axes are the other way round)
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+let lastMotion = 0;
+addEventListener('devicemotion', e => {
+  const g = e.accelerationIncludingGravity; if (!g || g.x === null) return;
+  const now = performance.now(); if (now - lastMotion < 20) return; lastMotion = now;
+  motion = true;
+  const k = iOS ? -1 : 1;
+  send('tilt', {v: [k * g.x, k * g.y, k * g.z]});
+});
+let askedMotion = false;
+canvas.addEventListener('pointerdown', () => {
+  if (askedMotion || !window.DeviceMotionEvent || typeof DeviceMotionEvent.requestPermission !== 'function') return;
+  askedMotion = true; DeviceMotionEvent.requestPermission().catch(() => {});
+});
+document.addEventListener('visibilitychange', () => send('vis', {hidden: document.hidden}));
+addEventListener('pagehide', () => { try { worker.terminate(); } catch (e) {} });
+
+// ---------------------------------------------------------------- worker -> page
+const waits = new Map(); let evalId = 0;
+window.wx = code => new Promise(r => { const id = ++evalId; waits.set(id, r); send('eval', {id, code}); });   // debugging
+worker.onmessage = e => {
+  const m = e.data;
+  switch (m.t) {
+    case 'log': for (const [s, c] of m.l) out(s, c); break;
+    case 'status': status.textContent = m.text; break;
+    case 'ready': status.textContent = ''; break;
+    case 'fps': { if (!/[?&]fps=1/.test(location.search)) break; const f = document.getElementById('fps'); f.style.display = 'block'; f.textContent = m.fps + ' FPS'; break; }
+    case 'fail': status.classList.add('failed'); status.textContent = m.text; break;
+    case 'ls': try { if (m.v === null) localStorage.removeItem(m.k); else localStorage.setItem(m.k, m.v); } catch (x) { out('[page] could not save: ' + x, 'e'); } break;
+    case 'open': window.open(m.url, '_blank', 'noopener'); break;
+    case 'download': {                               // a picture the game saved to its gallery (camera button)
+      const url = URL.createObjectURL(new Blob([m.bytes], {type: /\.png$/i.test(m.name) ? 'image/png' : 'application/octet-stream'}));
+      const a = document.createElement('a'); a.href = url; a.download = m.name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      break;
+    }
+    case 'share': {                                  // Android's share sheet: the browser's, else copy the text
+      const text = m.text || '', copy = () => { try { navigator.clipboard.writeText(text).then(() => toast('Copied to the clipboard'), () => toast(text)); } catch (x) { toast(text); } };
+      if (navigator.share) navigator.share({title: m.subject || undefined, text}).catch(e => { if (e && e.name !== 'AbortError') copy(); }); else copy();
+      break;
+    }
+    case 'audio': audioMsg(m); break;
+    case 'mic-start': micStart(m.rate); break;
+    case 'mic-stop': micStop(); break;
+    case 'dialog': dialog(m); break;
+    case 'dialog-close': closeDialog(); break;
+    case 'toast': toast(m.text); break;
+    case 'eval-r': { const r = waits.get(m.id); waits.delete(m.id); if (r) r(m.v); break; }
+  }
+};
+worker.onerror = e => { out('[page] game worker: ' + (e.message || e), 'e'); status.classList.add('failed'); status.textContent = 'The game stopped: ' + (e.message || e); };
+</script>
+</body>
+</html>
