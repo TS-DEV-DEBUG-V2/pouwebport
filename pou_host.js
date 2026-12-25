@@ -17,8 +17,9 @@ const P = self.P = {};
       try { x.send(); } catch (e) { continue; }
       if (x.status === 404) return null;
       if (x.status === 200 && x.response) {
-        const len = +x.getResponseHeader('Content-Length');
-        if (!len || len === x.response.byteLength) return new Uint8Array(x.response);
+        // a cut-off download is retried; with compression (GitHub Pages: gzip) the header is the packed size, so no check
+        const len = +x.getResponseHeader('Content-Length'), packed = x.getResponseHeader('Content-Encoding');
+        if (packed || !len || len === x.response.byteLength) return new Uint8Array(x.response);
       }
     }
     self.out('[file] could not load ' + path, 'e');

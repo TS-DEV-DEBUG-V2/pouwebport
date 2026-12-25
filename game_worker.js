@@ -23,7 +23,7 @@ self.console = Object.assign(Object.create(self.console || {}), {
 self.addEventListener('error', e => { out('[worker] ' + (e.message || e), 'e'); host('fail', {text: 'The game stopped: ' + (e.message || e)}); });
 self.addEventListener('unhandledrejection', e => out('[worker] unhandled: ' + (e.reason && e.reason.stack || e.reason), 'e'));
 
-importScripts('pou_host.js?v=893b03beeb');
+importScripts('pou_host.js?v=aa1a2f7eee');
 
 // FPS for the page's counter (?fps=1)
 { let last = 0; setInterval(() => { const f = P.frames; if (f) host('fps', {fps: (f - last) * 2}); last = f; }, 500); }

@@ -100,7 +100,7 @@ const canvas = document.getElementById('canvas');   // 720x1280 backing size, fi
 
 // ---------------------------------------------------------------- the game worker
 const status = document.getElementById('status');
-const worker = new Worker('game_worker.js?v=9989732d85' + location.search);
+const worker = new Worker('game_worker.js?v=1686351241' + location.search);
 const send = (t, m = {}, tr) => worker.postMessage(Object.assign({t}, m), tr || []);
 const ls = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('pou.')) ls[k] = localStorage.getItem(k); }
 const off = canvas.transferControlToOffscreen();
